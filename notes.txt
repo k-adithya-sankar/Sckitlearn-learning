@@ -1,0 +1,3938 @@
+ML
+============
+Machine Learning is a field of Artificial Intelligence where computers learn patterns from data to make predictions or decisions without being explicitly programmed for every rule.
+
+Field of Artificial Intelligence → Machine Learning is one part of AI.
+Learn patterns → Finds relationships in the data.
+Data → The examples you provide.
+Predictions or decisions → The output it produces.
+Without explicit programming → You don't write every decision rule yourself
+
+What Does "Learning" Actually Mean?
+-------------------------------------
+This is a very common beginner question.
+A computer doesn't "learn" like a human.
+Instead, it:
+Looks at the data.
+Finds mathematical relationships.
+Adjusts internal parameters to reduce mistakes.
+Uses those learned parameters to make future predictions
+
+Types of Machine Learning
+========================
+Machine Learning
+│
+├── Supervised Learning
+│
+├── Unsupervised Learning
+│
+└── Reinforcement Learning
+
+There are also two newer categories:
+
+Semi-Supervised Learning
+Self-Supervised Learning
+
+We'll learn them briefly because they're becoming more common in modern AI.
+
+
+Supervised Learning (Most Important)
+===================================
+Definition:
+Supervised Learning is a type of machine learning where the model is trained using input data and the correct output (labels).
+
+Example
+
+Suppose we have this data.
+
+Hours Studied	Passed
+2	            No
+3	            No
+5	            Yes
+6	            Yes
+8	            Yes
+
+Notice something.
+We know the answers.
+The algorithm learns:
+Hours Studied
+        ↓
+     Passed?
+
+Since the answers are available,this is Supervised Learning.
+
+Characteristics
+---------------------
+✔ Input available
+✔ Output available
+✔ Learns mapping
+Input → Output
+
+Two Types of Supervised Learning
+-----------------------------------
+Supervised Learning is divided into:
+Supervised Learning
+│
+├── Regression
+└── Classification
+
+A.) Regression
+--------------------
+Regression predicts a continuous numerical value.
+Examples:
+
+Predict salary
+Predict temperature
+Predict house price
+Predict sales
+Predict stock demand
+
+Common Regression Algorithms
+-----------------------------
+Linear Regression
+Ridge Regression
+Lasso Regression
+Random Forest Regressor
+XGBoost Regressor
+
+B.) Classification
+------------------------
+Classification predicts categories.
+
+Examples:
+
+Spam / Not Spam
+Cat / Dog
+Fraud / Genuine
+Cancer / No Cancer
+Yes / No
+Male / Female
+
+Common Classification Algorithms
+-------------------------------
+Logistic Regression
+Decision Tree
+Random Forest Classifier
+Naive Bayes
+Support Vector Machine (SVM)
+K-Nearest Neighbors (KNN)
+XGBoost Classifier
+
+Regression vs Classification
+-------------------------------
+Regression	                Classification
+------------                ---------------
+Predicts numbers	        Predicts categories
+Continuous output	        Discrete output
+Example: House price	    Example: Spam detection
+Example: Salary	            Example: Disease prediction
+
+Unsupervised Learning
+=======================
+Now suppose someone gives you this dataset.
+
+Age 	Salary
+22	    25000
+24	    28000
+55	    95000
+57	    100000
+23	    26000
+
+Notice something.
+There is no answer column.
+No labels.
+No target.
+Just data
+Now the manager says:
+Find interesting patterns.
+This is Unsupervised Learning.
+
+Goal of Unsupervised Learning
+--------------------------------
+Discover hidden structures.
+Examples:
+Group similar customers.
+Find unusual transactions.
+Reduce dimensions.
+Discover associations.
+
+Common Applications
+------------------------
+Customer Segmentation
+Fraud Detection (finding anomalies)
+Market Basket Analysis
+Recommendation Systems (partly)
+Image Clustering
+Document Grouping
+
+Common Algorithms
+-------------------
+K-Means
+DBSCAN
+Hierarchical Clustering
+PCA (Dimensionality Reduction)
+
+Supervised vs Unsupervised
+-------------------------------
+Supervised	                    Unsupervised
+-----------                     --------------
+Labels available	            Labels not available
+Learns Input → Output	        Finds hidden patterns
+Used for prediction	            Used for exploration
+Example: Predict salary	        Example: Group customers
+
+Reinforcement Learning
+=======================
+This is very different.
+There is:
+No teacher.No labeled data.
+Instead,the model learns by interacting with an environment.
+Think about learning to ride a bicycle.
+Nobody gives you the exact mathematical formula.
+You try.
+you fall.
+You adjust.
+Eventually, you learn.
+
+Components
+-----------
+Agent – the learner (e.g., a robot).
+Environment – where the agent operates.
+Action – what the agent does.
+Reward – feedback (positive or negative).
+The goal is to maximize the total reward over time.
+
+Examples
+---------
+Chess-playing AI.
+Game-playing agents.
+Self-driving car decision-making.
+Robot navigation.
+Dynamic traffic signal control.
+
+Semi-Supervised Learning (Brief)
+=================================
+Sometimes you have:
+1,000 labeled images.
+100,000 unlabeled images.
+Labeling data is expensive.
+So you train using both labeled and unlabeled data.
+This is Semi-Supervised Learning.
+A common example is medical imaging, where expert labeling is costly.
+
+Self-Supervised Learning (Industry Trend)
+============================================
+Large AI models such as language models often use self-supervised learning during pretraining.
+Instead of humans providing labels, the model creates its own learning task.
+
+Example:
+Sentence:
+"The capital of France is ____."
+The model tries to predict the missing word ("Paris").
+The text itself provides the supervision.
+This approach is one reason modern AI models can learn from massive amounts of unlabeled data.
+
+Complete Machine Learning Workflow
+================================
+1. Define the Problem
+          ↓
+2. Collect Data
+          ↓
+3. Explore the Data (EDA)
+          ↓
+4. Preprocess the Data
+          ↓
+5. Split the Data
+          ↓
+6. Choose an ML Algorithm
+          ↓
+7. Train the Model
+          ↓
+8. Evaluate the Model
+          ↓
+9. Improve the Model
+          ↓
+10. Save the Model
+          ↓
+11. Deploy the Model
+          ↓
+12. Monitor & Update
+
+Memorize this.
+This is the backbone of almost every ML project.
+
+Term	        What it is	                                                Example
+-----           -----------                                                     ---------
+Python	        Programming language	                                        print(), if, for, class
+Module	        A single .py file	                                        math.py, random.py
+Package	        A directory containing related modules	                        calculator/ with addition.py, subtraction.py
+Library	        A collection of packages/modules for a specific purpose	        numpy, pandas, sklearn
+
+1.) datasets
+---------------------
+Purpose:
+Provides sample datasets.
+
+Example:
+from sklearn.datasets import load_iris
+
+Useful for learning and testing algorithms quickly.
+
+2.) preprocessing
+---------------------
+Purpose:
+Prepare data before training.
+
+Examples:
+Scaling
+Encoding
+Normalization
+Missing values
+
+Example:
+
+from sklearn.preprocessing import StandardScaler
+
+3.) model_selection
+-------------------
+Purpose:
+Split data and tune models.
+
+Example:
+from sklearn.model_selection import train_test_split
+
+Later we'll also learn:
+GridSearchCV
+RandomizedSearchCV
+Cross-validation
+
+4. )linear_model
+----------------
+Contains algorithms like:
+Linear Regression
+Logistic Regression
+Ridge
+Lasso
+
+Example:
+from sklearn.linear_model import LinearRegression
+
+5.) tree
+----------
+Contains:
+Decision Tree Classifier
+Decision Tree Regressor
+
+Example:
+from sklearn.tree import DecisionTreeClassifier
+
+6.) ensemble
+------------
+Contains:
+Random Forest
+Gradient Boosting
+AdaBoost
+Extra Trees
+
+Example:
+from sklearn.ensemble import RandomForestClassifier
+
+7. )neighbors
+----------------
+Contains:
+K-Nearest Neighbors.
+
+from sklearn.neighbors import KNeighborsClassifier
+
+8.) svm
+-----------
+Contains Support Vector Machines.
+
+from sklearn.svm import SVC
+
+9.) metrics
+------------
+Evaluates models.
+
+Example:
+from sklearn.metrics import accuracy_score
+
+10.) cluster
+--------------------
+For clustering algorithms.
+
+Example:
+from sklearn.cluster import KMeans
+
+11.)decomposition
+
+Contains PCA.
+
+from sklearn.decomposition import PCA
+
+12.) pipeline
+----------------
+Used for building professional ML pipelines.
+
+from sklearn.pipeline import Pipeline
+
+13.)feature_selection
+-------------------------
+Used to choose important features.
+
+Example:
+from sklearn.feature_selection import SelectKBest
+
+14.) impute
+-------------
+Handles missing values.
+
+Example:
+from sklearn.impute import SimpleImputer
+
+The 5 Core Methods of Scikit-learn
+====================================
+1.) fit() → Learn
+--------------------------
+Definition
+
+fit() is used to learn from the data.
+
+What it learns depends on the object.
+
+Scaler → Learns Mean & Standard Deviation
+Encoder → Learns category mappings
+ML Model → Learns the relationship between X and y
+
+Think of it as:
+
+Study the data.
+
+Syntax
+object.fit(X, y)
+
+or
+
+object.fit(X)
+Example 1 (StandardScaler)
+from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+
+scaler.fit(X_train)
+
+The scaler learns
+
+Mean = 50
+
+Standard Deviation = 12
+
+It stores these values.
+
+No data is changed yet.
+
+Example 2 (Linear Regression)
+from sklearn.linear_model import LinearRegression
+
+model = LinearRegression()
+
+model.fit(X_train, y_train)
+
+The model learns
+
+Hours Studied
+        ↓
+Marks
+
+It finds the mathematical relationship between X and y.
+
+Remember
+fit()
+
+↓
+
+Learns from data
+
+↓
+
+Stores the learned information
+
+2.) transform() → Apply
+-------------------------
+Definition
+
+transform() uses what was learned by fit() to modify the data.
+
+It does not learn anything new.
+
+Think of it as:
+
+Use the knowledge already learned.
+
+Syntax
+object.transform(X)
+Example
+from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+
+scaler.fit(X_train)
+
+X_train_scaled = scaler.transform(X_train)
+
+Suppose
+
+Original Data
+
+150
+
+160
+
+170
+
+After transform
+
+-1.22
+
+0.00
+
+1.22
+
+The scaler used the Mean and Standard Deviation learned during fit().
+
+Test Data
+X_test_scaled = scaler.transform(X_test)
+
+Notice
+
+We only transform the test data.
+
+We never fit again.
+
+Remember
+transform()
+
+↓
+
+Uses previously learned information
+
+↓
+
+Changes the data
+
+↓
+
+Does NOT learn anything
+
+3.) fit_transform() → Learn + Apply
+-------------------------------------
+Definition
+
+Shortcut for
+
+fit()
+
+↓
+
+transform()
+
+Instead of writing
+
+scaler.fit(X_train)
+
+X_train_scaled = scaler.transform(X_train)
+
+we simply write
+
+X_train_scaled = scaler.fit_transform(X_train)
+
+Both are exactly the same.
+
+Important Rule
+
+✅ Training Data
+
+scaler.fit_transform(X_train)
+
+❌ Test Data
+
+scaler.fit_transform(X_test)
+
+Correct
+
+scaler.transform(X_test)
+
+Reason:
+
+The scaler should learn only once from the training data.
+
+4.) predict() → Predict
+---------------------------
+Definition
+
+After the model has learned,
+
+predict() is used to predict outputs for new unseen data.
+
+Think of it as:
+
+Answer the question.
+
+Syntax
+model.predict(X_test)
+Example
+from sklearn.linear_model import LinearRegression
+
+model.fit(X_train, y_train)
+
+predictions = model.predict(X_test)
+
+Suppose
+
+Input
+
+Hours = 6
+
+Output
+
+Predicted Marks = 72
+
+The prediction is made using the relationship learned during fit().
+
+Remember
+predict()
+
+↓
+
+Uses learned model
+
+↓
+
+Predicts output
+
+↓
+
+Does NOT learn anything
+
+5.) score() → Evaluate
+------------------------
+Definition
+
+score() checks how well the model performs.
+
+Think of it as:
+
+Marks obtained by the model.
+
+Syntax
+model.score(X_test, y_test)
+Example
+model.fit(X_train, y_train)
+
+accuracy = model.score(X_test, y_test)
+
+Output
+
+0.95
+
+Meaning
+
+95% performance
+What score() returns
+
+It depends on the model.
+
+Classification
+
+Returns
+
+Accuracy
+
+Example
+
+0.92
+
+=
+
+92% Accurate
+Regression
+
+Returns
+
+R² Score
+
+Example
+
+0.87
+
+Meaning
+
+The model explains about 87% of the variation in the target variable.
+
+Complete Workflow
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression
+
+# Step 1
+scaler = StandardScaler()
+
+# Step 2 (Learn + Transform training data)
+X_train = scaler.fit_transform(X_train)
+
+# Step 3 (Only transform test data)
+X_test = scaler.transform(X_test)
+
+# Step 4
+model = LinearRegression()
+
+# Step 5 (Learn relationship)
+model.fit(X_train, y_train)
+
+# Step 6 (Predict)
+predictions = model.predict(X_test)
+
+# Step 7 (Evaluate)
+print(model.score(X_test, y_test))
+
+Model Evaluation
+=================
+What is an Evaluation Metric?
+--------------------------------
+An evaluation metric is simply a way to measure how good your model is.
+Types of Evaluation
+
+There are two major categories.
+-----------------
+Machine Learning
+
+        │
+
+ ┌──────┴────────┐
+
+Classification   Regression
+
+Classification Metrics
+---------------------
+The most common metrics are:
+
+Accuracy
+Precision
+Recall
+F1 Score
+Confusion Matrix
+These five are the foundation of classification evaluation
+
+What is Accuracy?
+------------------
+Accuracy tells us:
+Out of all predictions, how many predictions are correct?
+
+Formula
+Accuracy=Correct Predictions/Total Predictions
+
+or
+
+Accuracy=TP+TN/TP+TN+FP+FN
+
+Example
+
+Suppose
+Total Predictions = 100
+Correct Predictions = 90
+
+Then
+
+Accuracy = 90/100 = 90%
+When to Use?
+
+✅ Good when the dataset is balanced.
+
+Example:
+
+Dogs = 50
+
+Cats = 50
+When NOT to Use?
+
+❌ When the dataset is imbalanced.
+
+Example:
+
+Healthy = 990
+
+Cancer = 10
+
+A model predicting everyone as Healthy gets:
+
+Accuracy = 990/1000 = 99%
+
+But it completely misses all cancer patients.
+
+Remember
+Accuracy = Overall Correctness
+
+📘 Confusion Matrix Notes
+------------------------------
+What is a Confusion Matrix?
+A Confusion Matrix is a table that compares:
+Actual Values
+Predicted Values
+
+It tells us:
+Where the model is correct ✅
+Where the model makes mistakes ❌
+Four Possible Outcomes
+
+1. True Positive (TP)
+-----------------------
+Actual = Positive
+
+Predicted = Positive
+
+✅ Correct
+
+Example:
+
+Actual: Spam
+
+Predicted: Spam
+
+2. True Negative (TN)
+-------------------------
+Actual = Negative
+
+Predicted = Negative
+
+✅ Correct
+
+Example:
+
+Actual: Not Spam
+
+Predicted: Not Spam
+
+3. False Positive (FP)
+-----------------------
+Actual = Negative
+
+Predicted = Positive
+
+❌ Wrong
+
+Example:
+
+Actual: Not Spam
+
+Predicted: Spam
+
+Also called False Alarm.
+
+4. False Negative (FN)
+------------------------
+Actual = Positive
+
+Predicted = Negative
+
+❌ Wrong
+
+Example:
+
+Actual: Spam
+
+Predicted: Not Spam
+
+Also called Missed Detection.
+
+Confusion Matrix Table:
+Actual \ Predicted	Positive	Negative
+--------------------------------------------------
+Positive	          TP	          FN
+Negative	          FP	          TN
+
+Precision
+-----------
+Definition
+Precision tells us Out of all the patients that the model predicted as having cancer, how many actually had cancer?
+Example
+
+Suppose the model predicts:
+
+Predicted Cancer = 13 People
+
+Out of those:
+
+12 → Actually Cancer ✅
+1  → Actually Healthy ❌
+
+Precision asks:
+Out of the 13 predicted cancer patients, how many actually had cancer?
+
+Answer:
+12 out of 13
+
+Recall
+-------------
+Definition
+
+Recall tells us Out of all the people who actually had cancer, how many did the model detect?
+
+Example:
+Actually,
+15 People have Cancer
+The model correctly found:
+12 People
+Recall asks:
+Out of the 15 cancer patients, how many did the model detect?
+Answer:
+12 out of 15
+
+What is F1-Score?
+-----------------------
+F1-Score is an evaluation metric that combines Precision and Recall into a single score.
+
+It is used when both Precision and Recall are important.
+
+Why do we need F1-Score?
+
+Sometimes, looking at only Precision or only Recall is not enough.
+
+Example:
+
+Model	Precision	Recall
+A	100%	20%
+B	80%	80%
+
+Which model is better?
+
+Model A has excellent Precision but poor Recall.
+Model B has balanced Precision and Recall.
+
+It is difficult to compare them using two numbers.
+
+👉 F1-Score combines both into one score, making comparison easier.
+
+What does F1-Score tell us?
+
+"How well does the model balance Precision and Recall?"
+
+A high F1-Score means:
+
+✅ Good Precision
+✅ Good Recall
+
+A low F1-Score means:
+
+❌ Poor Precision
+❌ Poor Recall
+❌ Or one is high while the other is very low.
+
+What is Feature Scaling?
+
+Feature Scaling is the process of transforming numerical features so that they are on a similar scale.
+
+Why do we need it?
+
+Suppose we have:
+
+Age	Salary
+20	20,000
+30	40,000
+40	60,000
+
+Notice:
+
+Age    → 20 to 40
+Salary → 20,000 to 60,000
+
+Salary has much larger values.
+
+Some ML algorithms (KNN, SVM, Neural Networks, etc.) may give more importance to features with larger scales because of how they calculate distances or optimize.
+
+Feature Scaling makes all features comparable.
+
+Three Main Scalers
+Feature Scaling
+       │
+ ┌─────┼──────────┐
+ │     │          │
+ ▼     ▼          ▼
+Standard MinMax  Robust
+Scaler   Scaler  Scaler
+📘 StandardScaler
+What is StandardScaler?
+
+StandardScaler transforms data so that:
+
+Mean = 0
+Standard Deviation = 1
+
+It centers the data around 0.
+
+Formula
+Standard Deviation
+Value−Mean
+	​
+
+
+Don't memorize it first.
+
+Just remember:
+
+StandardScaler
+
+↓
+
+Uses Mean and Standard Deviation
+Example
+
+Original Data
+
+20
+30
+40
+50
+
+After StandardScaler
+
+-1.34
+-0.45
+0.45
+1.34
+
+Notice:
+
+Mean becomes 0.
+Values can be negative.
+Values are not between 0 and 1.
+When to use StandardScaler?
+
+Use it when:
+
+Data has no significant outliers.
+Features are roughly normally distributed (this is common but not a strict requirement).
+Algorithms benefit from standardized inputs.
+
+Examples:
+
+Logistic Regression
+SVM
+KNN
+PCA
+Neural Networks (also commonly work well with standardized data)
+Problem
+
+StandardScaler uses the mean.
+
+The mean changes a lot when there are outliers.
+
+Example:
+
+20
+25
+30
+35
+1000
+
+Mean becomes very large.
+
+So StandardScaler is affected by outliers.
+
+📘 MinMaxScaler
+What is MinMaxScaler?
+
+MinMaxScaler transforms all values into a fixed range.
+
+Usually:
+
+0 → 1
+Formula
+Maximum−Minimum
+Value−Minimum
+	​
+
+Example
+
+Original
+
+20
+30
+40
+50
+
+After MinMaxScaler
+
+0
+0.33
+0.67
+1
+
+Notice:
+
+Minimum → 0
+Maximum → 1
+Everything else lies between them.
+Think Like This
+
+Imagine a rubber band.
+
+Original
+
+20 --------30--------40--------50
+
+MinMaxScaler stretches/shrinks it to:
+
+0 -------0.33------0.67-------1
+
+The order stays the same.
+
+Only the scale changes.
+
+When to use MinMaxScaler?
+
+Use when:
+
+You want features in a fixed range (commonly 0–1).
+Some algorithms (such as many neural networks) benefit from bounded inputs.
+Problem
+
+MinMaxScaler uses:
+
+Minimum
+Maximum
+
+Suppose
+
+20
+25
+30
+35
+1000
+
+Maximum = 1000
+
+Result:
+
+20 → 0
+
+25 → 0.005
+
+30 → 0.010
+
+35 → 0.015
+
+1000 → 1
+
+Everything gets squeezed near 0.
+
+So,
+
+MinMaxScaler is very sensitive to outliers.
+
+📘 RobustScaler
+Why was RobustScaler created?
+
+Because:
+
+StandardScaler is affected by outliers.
+MinMaxScaler is also affected by outliers.
+
+RobustScaler solves this problem.
+
+What is RobustScaler?
+
+RobustScaler scales data using:
+
+Median
+IQR (Interquartile Range)
+
+Instead of:
+
+Mean
+Standard Deviation
+Formula
+IQR
+Value−Median
+	​
+
+Think Like This
+
+Suppose
+
+20
+25
+30
+35
+1000
+
+Mean
+
+222
+
+Median
+
+30
+
+Notice
+
+The outlier changed the mean.
+
+The median hardly changed.
+
+That's why RobustScaler uses the median.
+
+Example
+
+Employee salaries
+
+₹30,000
+₹32,000
+₹35,000
+₹38,000
+₹5,00,00,000
+
+Question:
+
+"What is the salary of a typical employee?"
+
+Mean?
+
+❌ No.
+
+CEO salary changes it.
+
+Median?
+
+✅ Yes.
+
+Most employees earn around ₹35,000.
+
+RobustScaler follows this idea.
+
+Does the data need to be sorted?
+
+❌ No.
+
+Suppose
+
+40
+20
+50
+30
+
+RobustScaler internally computes the median and quartiles during fit().
+
+You do not sort the data yourself.
+
+The original row order remains unchanged.
+
+When to use RobustScaler?
+
+Use when:
+
+The dataset contains significant outliers.
+You want scaling that is much less affected by extreme values.
+
+Examples:
+
+Salary datasets
+House prices
+Financial transactions
+Sensor data with occasional extreme readings
+
+Which Scaler Should I Use?
+----------------------------
+Does your data have significant outliers?
+
+            │
+     ┌──────┴──────┐
+     │             │
+    NO            YES
+     │             │
+     ▼             ▼
+StandardScaler   RobustScaler
+       │
+       │
+Need a fixed range like 0–1?
+       │
+       ▼
+MinMaxScaler
+
+What is Encoding?
+
+Encoding is the process of converting categorical (text) data into numerical data so that machine learning models can understand it.
+
+Why do we need it?
+
+Machine learning models work with numbers, not text.
+
+Example:
+
+Name	City
+A	Delhi
+B	Mumbai
+C	Chennai
+
+A model cannot directly understand:
+
+Delhi
+Mumbai
+Chennai
+
+So we convert them into numbers.
+
+This process is called Encoding.
+
+Types of Encoding
+Categorical Data
+        │
+ ┌──────┴─────────┐
+ │                │
+ ▼                ▼
+Label Encoding   One-Hot Encoding
+📘 Label Encoding
+What is Label Encoding?
+
+Label Encoding converts each category into a unique integer.
+
+Example:
+
+City	Encoded
+Delhi	0
+Mumbai	1
+Chennai	2
+
+Now the model receives:
+
+0
+1
+2
+
+instead of
+
+Delhi
+Mumbai
+Chennai
+Scikit-learn Code
+from sklearn.preprocessing import LabelEncoder
+
+le = LabelEncoder()
+
+df["City"] = le.fit_transform(df["City"])
+Problem with Label Encoding
+
+Suppose:
+
+City	Label
+Delhi	0
+Mumbai	1
+Chennai	2
+
+The model may think:
+
+Chennai (2)
+
+>
+
+Mumbai (1)
+
+>
+
+Delhi (0)
+
+It may interpret this as 2 is greater than 1, and 1 is greater than 0.
+
+But...
+
+Cities don't have any natural order.
+
+We only assigned numbers for convenience.
+
+This can confuse many machine learning algorithms.
+
+When should we use Label Encoding?
+
+Use Label Encoding when the categories have a natural order (ordinal data).
+
+Examples:
+
+Education
+Education	Label
+School	0
+College	1
+Master's	2
+PhD	3
+
+The order makes sense.
+
+Customer Rating
+Rating	Label
+Poor	0
+Average	1
+Good	2
+Excellent	3
+
+Again, the order is meaningful.
+
+Memory Trick
+Label Encoding
+
+↓
+
+One Category
+
+↓
+
+One Number
+📘 One-Hot Encoding
+What is One-Hot Encoding?
+
+One-Hot Encoding creates a new binary (0/1) column for each category.
+
+Instead of giving categories numbers like 0, 1, and 2, it creates separate columns.
+
+Example
+
+Original
+
+City
+Delhi
+Mumbai
+Chennai
+
+After One-Hot Encoding
+
+Delhi	Mumbai	Chennai
+1	0	0
+0	1	0
+0	0	1
+
+Each row has:
+
+1 → The category is present.
+0 → The category is absent.
+Think Like This
+
+Suppose someone asks:
+
+"Is this person from Delhi?"
+
+If yes
+
+1
+
+If no
+
+0
+
+Similarly,
+
+"Is this person from Mumbai?"
+
+Yes → 1
+
+No → 0
+
+That's One-Hot Encoding.
+
+Why is it called "One-Hot"?
+
+Because only one column is 'hot' (1) for each row.
+
+Example:
+
+Delhi
+
+Delhi    = 1
+
+Mumbai   = 0
+
+Chennai  = 0
+
+Only one value is 1.
+
+When should we use One-Hot Encoding?
+
+Use One-Hot Encoding when the categories have no natural order (nominal data).
+
+Examples:
+
+City
+Country
+Gender
+Department
+Color
+Product Category
+Label Encoding vs One-Hot Encoding
+Label Encoding	One-Hot Encoding
+One column	Creates multiple columns
+Assigns integers	Creates binary (0/1) columns
+Can introduce a false order	No false order
+Good for ordinal data	Good for nominal data
+Which one should I use?
+Does the category have a natural order?
+
+           │
+    ┌──────┴──────┐
+    │             │
+   YES           NO
+    │             │
+    ▼             ▼
+Label Encoding  One-Hot Encoding
+
+Before Learning Pipeline & ColumnTransformer
+
+Remember this Machine Learning workflow:
+
+Dataset
+   │
+   ▼
+Train-Test Split
+   │
+   ▼
+Preprocessing
+   │
+   ▼
+Train Model
+   │
+   ▼
+Prediction
+
+Preprocessing includes things like:
+
+Filling missing values (SimpleImputer)
+Scaling (StandardScaler)
+Encoding (OneHotEncoder)
+
+📘 )))))))Pipeline
+================================
+What is Pipeline?
+
+Pipeline is a Scikit-learn tool that connects multiple preprocessing steps and the machine learning model into one workflow.
+
+Instead of manually passing data from one step to another, Pipeline does it automatically.
+
+Without Pipeline
+Dataset
+   │
+   ▼
+SimpleImputer
+   │
+   ▼
+StandardScaler
+   │
+   ▼
+LogisticRegression
+
+You manually pass the output from one step to the next.
+
+Example:
+
+X_train = imputer.fit_transform(X_train)
+
+X_train = scaler.fit_transform(X_train)
+
+model.fit(X_train, y_train)
+
+Lots of manual work.
+
+With Pipeline
+
+You simply define the steps.
+
+pipeline = Pipeline([
+    ("imputer", SimpleImputer(strategy="mean")),
+    ("scaler", StandardScaler()),
+    ("model", LogisticRegression())
+])
+
+Then write:
+
+pipeline.fit(X_train, y_train)
+
+That's all.
+
+Pipeline automatically passes the data through each step.
+
+How Pipeline Works
+During Training
+
+When you write
+
+pipeline.fit(X_train, y_train)
+
+Pipeline performs:
+
+X_train
+   │
+   ▼
+SimpleImputer.fit_transform()
+   │
+   ▼
+StandardScaler.fit_transform()
+   │
+   ▼
+LogisticRegression.fit()
+During Prediction
+
+When you write
+
+pipeline.predict(X_test)
+
+Pipeline performs:
+
+X_test
+   │
+   ▼
+SimpleImputer.transform()
+   │
+   ▼
+StandardScaler.transform()
+   │
+   ▼
+LogisticRegression.predict()
+
+Notice:
+
+Training
+
+fit_transform()
+
+Testing
+
+transform()
+
+Pipeline automatically knows which one to use.
+
+Does Pipeline Decide Which Scaler to Use?
+
+❌ No.
+
+You decide.
+
+Example
+
+("scaler", StandardScaler())
+
+or
+
+("scaler", MinMaxScaler())
+
+or
+
+("scaler", RobustScaler())
+
+Pipeline simply follows your instructions.
+
+Does Pipeline Decide Train-Test Split?
+
+❌ No.
+
+You perform train-test split before creating the pipeline.
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+Pipeline only receives:
+
+X_train
+
+y_train
+What is Stored Inside Pipeline?
+
+When you write
+
+pipeline = Pipeline([
+    ("imputer", SimpleImputer()),
+    ("scaler", StandardScaler()),
+    ("model", LogisticRegression())
+])
+
+Pipeline stores
+
+Pipeline
+
+↓
+
+SimpleImputer
+
+↓
+
+StandardScaler
+
+↓
+
+LogisticRegression
+
+When you call
+
+pipeline.fit(X_train, y_train)
+
+Pipeline automatically executes every step.
+
+Real-Life Analogy
+
+Think of a washing machine.
+
+Without Pipeline
+
+Wash
+
+↓
+
+Move Clothes
+
+↓
+
+Rinse
+
+↓
+
+Move Clothes
+
+↓
+
+Dry
+
+You move the clothes manually.
+
+With Pipeline
+
+Wash
+
+↓
+
+Rinse
+
+↓
+
+Dry
+
+The washing machine performs every step automatically.
+
+📘)))) ColumnTransformer
+==================================
+What is ColumnTransformer?
+
+ColumnTransformer applies different preprocessing techniques to different columns.
+
+Different columns require different preprocessing.
+
+Suppose we have
+
+Age	Salary	Gender	City
+20	30000	Male	Delhi
+
+Numeric Columns
+
+Age
+
+Salary
+
+Need
+
+StandardScaler
+
+Categorical Columns
+
+Gender
+
+City
+
+Need
+
+OneHotEncoder
+
+Without ColumnTransformer
+
+You must
+
+Separate columns
+Process them
+Combine them again
+
+Lots of manual work.
+
+With ColumnTransformer
+
+You simply tell it
+
+Age
+
+Salary
+
+↓
+
+StandardScaler
+
+──────────────
+
+Gender
+
+City
+
+↓
+
+OneHotEncoder
+
+ColumnTransformer does the rest.
+
+Example
+preprocessor = ColumnTransformer([
+    ("num", StandardScaler(), ["Age", "Salary"]),
+    ("cat", OneHotEncoder(), ["Gender", "City"])
+])
+
+Meaning
+
+Age
+Salary
+
+↓
+
+StandardScaler
+
+────────────
+
+Gender
+City
+
+↓
+
+OneHotEncoder
+Pipeline vs ColumnTransformer
+Pipeline
+
+Works step by step.
+
+Dataset
+
+↓
+
+Imputer
+
+↓
+
+Scaler
+
+↓
+
+Model
+ColumnTransformer
+
+Works column-wise.
+
+Dataset
+
+↓
+
+Age
+
+Salary
+
+↓
+
+Scaler
+
+────────────
+
+Gender
+
+City
+
+↓
+
+Encoder
+Together They Work Like This
+Dataset
+
+↓
+
+ColumnTransformer
+
+↓
+
+Numeric Columns
+
+↓
+
+StandardScaler
+
+────────────
+
+Categorical Columns
+
+↓
+
+OneHotEncoder
+
+↓
+
+Combined Dataset
+
+↓
+
+Model
+Professional Workflow
+Dataset
+
+↓
+
+Train-Test Split
+
+↓
+
+Pipeline
+
+↓
+
+ColumnTransformer
+
+↓
+
+Numeric Pipeline
+
+↓
+
+SimpleImputer
+
+↓
+
+StandardScaler
+
+────────────
+
+Categorical Pipeline
+
+↓
+
+OneHotEncoder
+
+↓
+
+Combined Data
+
+↓
+
+LogisticRegression
+
+↓
+
+Prediction
+Complete Example Code
+import pandas as pd
+
+from sklearn.model_selection import train_test_split
+
+from sklearn.pipeline import Pipeline
+
+from sklearn.compose import ColumnTransformer
+
+from sklearn.impute import SimpleImputer
+
+from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import OneHotEncoder
+
+from sklearn.linear_model import LogisticRegression
+
+from sklearn.metrics import accuracy_score
+
+# Load Dataset
+df = pd.read_csv("employees.csv")
+
+# Features and Target
+X = df.drop("Purchased", axis=1)
+y = df["Purchased"]
+
+# Split Data
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+# Numeric Pipeline
+numeric_pipeline = Pipeline([
+    ("imputer", SimpleImputer(strategy="mean")),
+    ("scaler", StandardScaler())
+])
+
+# Categorical Pipeline
+categorical_pipeline = Pipeline([
+    ("encoder", OneHotEncoder(handle_unknown="ignore"))
+])
+
+# Column Transformer
+preprocessor = ColumnTransformer([
+    ("num", numeric_pipeline, ["Age", "Salary"]),
+    ("cat", categorical_pipeline, ["Gender", "City"])
+])
+
+# Final Pipeline
+pipeline = Pipeline([
+    ("preprocessor", preprocessor),
+    ("classifier", LogisticRegression())
+])
+
+# Train
+pipeline.fit(X_train, y_train)
+
+# Predict
+y_pred = pipeline.predict(X_test)
+
+# Accuracy
+print("Accuracy:", accuracy_score(y_test, y_pred))
+What Happens Internally?
+During Training
+pipeline.fit(X_train, y_train)
+
+↓
+
+ColumnTransformer.fit_transform(X_train)
+
+↓
+
+Numeric Pipeline
+
+↓
+
+SimpleImputer.fit_transform()
+
+↓
+
+StandardScaler.fit_transform()
+
+────────────
+
+Categorical Pipeline
+
+↓
+
+OneHotEncoder.fit_transform()
+
+↓
+
+Combine Both Outputs
+
+↓
+
+LogisticRegression.fit()
+
+↓
+
+Model Ready
+During Prediction
+pipeline.predict(X_test)
+
+↓
+
+ColumnTransformer.transform(X_test)
+
+↓
+
+Numeric Pipeline
+
+↓
+
+SimpleImputer.transform()
+
+↓
+
+StandardScaler.transform()
+
+────────────
+
+Categorical Pipeline
+
+↓
+
+OneHotEncoder.transform()
+
+↓
+
+Combine Both Outputs
+
+↓
+
+LogisticRegression.predict()
+
+↓
+
+Prediction
+⭐ Memory Tricks
+Pipeline
+
+Think:
+
+"Different Steps."
+
+Imputer
+
+↓
+
+Scaler
+
+↓
+
+Model
+ColumnTransformer
+
+Think:
+
+"Different Columns."
+
+Numeric Columns
+
+↓
+
+Scaler
+
+────────────
+
+Categorical Columns
+
+↓
+
+Encoder
+🎯 Golden Rules
+Rule 1
+
+Pipeline answers:
+
+"In what order should the steps run?"
+
+Rule 2
+
+ColumnTransformer answers:
+
+"Which preprocessing should be applied to which columns?"
+
+Rule 3
+
+Pipeline does not decide anything.
+
+You choose:
+
+Which scaler
+Which encoder
+Which imputer
+Which model
+Train-test split
+
+Pipeline only executes your instructions.
+
+Rule 4
+
+A Pipeline behaves like a model.
+
+So these all work:
+
+pipeline.fit(X_train, y_train)
+
+pipeline.predict(X_test)
+
+pipeline.score(X_test, y_test)
+🚀 2-Minute Revision
+Pipeline
+
+↓
+
+Connects multiple preprocessing steps + model.
+
+↓
+
+Automatically passes data from one step to another.
+
+↓
+
+Training:
+fit_transform() → fit()
+
+↓
+
+Testing:
+transform() → predict()
+ColumnTransformer
+
+↓
+
+Different preprocessing for different columns.
+
+↓
+
+Numeric → Scaling
+
+↓
+
+Categorical → Encoding
+
+↓
+
+Combines everything automatically.
+🧠 Final Mental Picture (Remember Forever)
+                    Raw Dataset
+                         │
+                         ▼
+                 Train-Test Split
+                         │
+        ┌────────────────┴────────────────┐
+        │                                 │
+        ▼                                 ▼
+     X_train                           X_test
+        │                                 │
+        └───────────────┬─────────────────┘
+                        ▼
+                  Final Pipeline
+                        │
+                        ▼
+                ColumnTransformer
+              ┌─────────┴─────────┐
+              │                   │
+              ▼                   ▼
+      Numeric Pipeline     Categorical Pipeline
+              │                   │
+              ▼                   ▼
+     SimpleImputer        OneHotEncoder
+              │
+              ▼
+      StandardScaler
+              │
+              └─────────┬─────────┘
+                        ▼
+             Combined Processed Data
+                        │
+                        ▼
+          LogisticRegression Model
+                        │
+                        ▼
+                 Prediction (Yes/No)
+🌟 One sentence to remember forever
+Pipeline = "How should the steps run?"
+ColumnTransformer = "Which columns should receive which preprocessing?"
+
+📚 What is Linear Regression?
+
+Linear Regression is a Supervised Machine Learning algorithm used to predict continuous numerical values.
+
+Examples:
+
+🏠 House Price
+💰 Salary
+📈 Sales
+🌡️ Temperature
+📊 Stock Price (basic prediction)
+
+If the output is a number, Linear Regression is a good candidate.
+
+Regression vs Classification
+Regression	Classification
+Predicts Numbers	Predicts Categories
+Salary	Spam / Not Spam
+House Price	Cancer / No Cancer
+Temperature	Yes / No
+Why is it called "Linear"?
+
+Because it fits a straight line through the data.
+
+The model learns an equation like:
+
+y=mx+b
+m
+b
+
+Where:
+
+y = Predicted value
+x = Input feature
+m = Coefficient (Slope)
+b = Intercept
+Workflow of Linear Regression
+Dataset
+
+↓
+
+X (Features)
+
+↓
+
+y (Target)
+
+↓
+
+Train-Test Split
+
+↓
+
+LinearRegression()
+
+↓
+
+model.fit()
+
+↓
+
+Model learns the Best-Fit Line
+
+↓
+
+model.predict()
+
+↓
+
+Predicted Values
+What does fit() do?
+model.fit(X_train, y_train)
+
+During training:
+
+Look at X values
+
+↓
+
+Look at y values
+
+↓
+
+Find the Best-Fit Line
+
+↓
+
+Store the Equation
+
+↓
+
+Model is Trained
+What does predict() do?
+model.predict(X_test)
+
+The model uses the learned equation to predict new values.
+
+Example:
+
+Experience = 6 Years
+
+↓
+
+Predicted Salary = ₹80,000
+Error
+What is Error?
+
+Error = Difference between the Actual Value and the Predicted Value.
+
+Error = Actual − Predicted
+
+Example:
+
+Actual	Predicted	Error
+50000	47000	3000
+
+Small Error → Good Prediction
+
+Large Error → Bad Prediction
+
+Why don't we add raw errors?
+
+Example:
+
+Error
+10
+-10
+
+Adding:
+
+10 + (-10) = 0
+
+The model is not perfect.
+
+Positive and negative errors cancel each other.
+
+This is why we don't use raw errors.
+
+Squared Error
+
+Instead of:
+
+10
+
+-10
+
+Square them.
+
+10² = 100
+
+(-10)² = 100
+
+Now they cannot cancel each other.
+
+Cost Function
+What is Cost Function?
+
+A Cost Function tells us how bad the model is overall.
+
+Remember:
+
+Error
+
+↓
+
+One Prediction
+Cost Function
+
+↓
+
+Entire Dataset
+Mean Squared Error (MSE)
+
+Linear Regression uses Mean Squared Error as its cost function.
+
+Steps:
+
+Prediction
+
+↓
+
+Calculate Error
+
+↓
+
+Square Every Error
+
+↓
+
+Add Them
+
+↓
+
+Take Average
+
+↓
+
+Cost (MSE)
+
+Small Cost = Better Model
+
+Large Cost = Worse Model
+
+Model Goal
+
+The goal of Linear Regression is:
+
+Find the line
+
+↓
+
+with the
+
+↓
+
+Minimum Cost
+Gradient Descent
+Why do we need Gradient Descent?
+
+There are millions of possible lines.
+
+The model must find the best one.
+
+Gradient Descent helps it do that efficiently.
+
+What is Gradient Descent?
+
+Gradient Descent is an optimization algorithm that reduces the Cost Function by gradually improving the model.
+
+How Gradient Descent Works
+Guess a Line
+
+↓
+
+Calculate Cost
+
+↓
+
+Adjust Line
+
+↓
+
+Calculate New Cost
+
+↓
+
+Adjust Again
+
+↓
+
+Repeat
+
+↓
+
+Minimum Cost Found
+What does Gradient Descent change?
+
+It changes:
+
+Coefficient (m)
+Intercept (b)
+
+until the cost becomes minimum.
+
+Learning Rate
+What is Learning Rate?
+
+Learning Rate decides
+
+How big each adjustment (step) should be.
+Small Learning Rate
+Very Slow
+
+500
+
+↓
+
+450
+
+↓
+
+400
+
+↓
+
+350
+
+Takes more time.
+
+Large Learning Rate
+500
+
+↓
+
+100
+
+↓
+
+600
+
+↓
+
+80
+
+↓
+
+700
+
+Overshoots the best solution and may never settle.
+
+Good Learning Rate
+500
+
+↓
+
+250
+
+↓
+
+100
+
+↓
+
+20
+
+↓
+
+5
+
+Reaches the minimum efficiently.
+
+During model.fit()
+Random Line
+
+↓
+
+Prediction
+
+↓
+
+Error
+
+↓
+
+Cost
+
+↓
+
+Gradient Descent
+
+↓
+
+New Line
+
+↓
+
+Repeat
+
+↓
+
+Best Line
+Coefficient
+What is a Coefficient?
+
+A coefficient tells us:
+
+How much the prediction changes when a feature increases by 1 unit, while keeping all other features constant.
+
+Example:
+
+y=10000x+20000
+
+Coefficient:
+
+10000
+
+Meaning:
+
+Every additional year of experience increases the predicted salary by ₹10,000.
+
+Positive Coefficient
+Feature ↑
+
+↓
+
+Prediction ↑
+
+Example:
+
+Experience ↑
+
+↓
+
+Salary ↑
+
+Negative Coefficient
+Feature ↑
+
+↓
+
+Prediction ↓
+
+Example:
+
+House Age ↑
+
+↓
+
+House Price ↓
+
+Multiple Features
+
+Example:
+
+Price
+
+=
+
+5000 × Area
+
++
+
+200000 × Bedrooms
+
+-
+
+10000 × Age
+
++
+
+500000
+Feature	Coefficient
+Area	5000
+Bedrooms	200000
+Age	-10000
+
+Interpretation:
+
+Area +1 sq.ft. → Price +₹5,000
+Bedrooms +1 → Price +₹2,00,000
+Age +1 year → Price −₹10,000
+Intercept
+What is an Intercept?
+
+The intercept is:
+
+The predicted value of y when x = 0.
+
+Example:
+
+y=10000x+20000
+
+If:
+
+Experience = 0
+
+Then:
+
+Salary = ₹20,000
+
+Here:
+
+₹20,000 is the intercept.
+₹10,000 is the coefficient.
+Real-Life Analogy (Taxi)
+
+Taxi Fare:
+
+Fare = 10 × Distance + 50
+₹50 = Starting charge (Intercept)
+₹10 = Charge per km (Coefficient)
+
+If Distance = 0 km
+
+You still pay ₹50.
+
+Difference Between Coefficient and Intercept
+Coefficient	Intercept
+Changes the slope of the line.	Moves the line up or down.
+Prediction changes for every +1 unit in x.	Prediction when x = 0.
+Complete Training Flow
+Dataset
+
+↓
+
+Train-Test Split
+
+↓
+
+Linear Regression Model
+
+↓
+
+Guess Initial Line
+
+↓
+
+Predict Values
+
+↓
+
+Calculate Errors
+
+↓
+
+Calculate Cost (MSE)
+
+↓
+
+Gradient Descent
+
+↓
+
+Adjust Coefficient (m)
+
+↓
+
+Adjust Intercept (b)
+
+↓
+
+Repeat
+
+↓
+
+Minimum Cost
+
+↓
+
+Best-Fit Line Found
+
+↓
+
+Prediction
+Relationship Between All Concepts
+Linear Regression
+
+↓
+
+Learns a Straight Line
+
+↓
+
+Makes Predictions
+
+↓
+
+Prediction Error
+
+↓
+
+Cost Function (MSE)
+
+↓
+
+Gradient Descent
+
+↓
+
+Updates Coefficient & Intercept
+
+↓
+
+Lower Cost
+
+↓
+
+Better Model
+Memory Tricks
+Linear Regression
+Predict Numbers
+Error
+Difference between Actual and Predicted
+Cost Function
+Overall Error of the Model
+Gradient Descent
+Reduces the Cost
+Learning Rate
+Controls Step Size
+Coefficient
+How much Prediction Changes
+
+for +1 increase in Feature
+Intercept
+Prediction when Feature = 0
+
+Why Do We Need Evaluation Metrics?
+
+After training a regression model, we need to answer two questions:
+
+How much error did my model make?
+How good is my model overall?
+
+Different metrics answer different questions.
+
+📌 MAE (Mean Absolute Error)
+What is MAE?
+
+MAE tells us the average error made by the model.
+
+It ignores whether the error is positive or negative.
+
+Steps
+Predict Values
+
+↓
+
+Find Error
+
+↓
+
+Take Absolute Value (Ignore + or -)
+
+↓
+
+Add Them
+
+↓
+
+Divide by Number of Samples
+
+↓
+
+MAE
+Formula
+MAE = Average of Absolute Errors
+Example
+Actual	Predicted	Error	Absolute Error
+100	95	5	5
+80	90	-10	10
+60	58	2	2
+MAE
+
+=
+
+(5 + 10 + 2) / 3
+
+=
+
+5.67
+
+Meaning:
+
+On average, the model is 5.67 units away from the actual values.
+
+Advantages
+
+✅ Easy to understand.
+
+✅ Same unit as the target.
+
+Example:
+
+Salary prediction
+
+MAE = ₹5,000
+
+Means
+
+On average, predictions are off by ₹5,000.
+
+Disadvantages
+
+❌ Doesn't punish large mistakes extra.
+
+An error of 50 is treated just like a bigger version of an error of 5.
+
+📌 MSE (Mean Squared Error)
+What is MSE?
+
+MSE tells us the average of the squared errors.
+
+Instead of absolute value,
+
+it squares every error.
+
+Steps
+Predict Values
+
+↓
+
+Find Error
+
+↓
+
+Square Error
+
+↓
+
+Add Them
+
+↓
+
+Divide by Number of Samples
+
+↓
+
+MSE
+Formula
+MSE = Average of Squared Errors
+Example
+
+Errors:
+
+5
+
+-10
+
+2
+
+Square:
+
+25
+
+100
+
+4
+
+Average:
+
+(25 + 100 + 4)/3
+
+=
+
+43
+Why Square?
+
+Suppose
+
+Errors:
+
+2
+
+20
+
+Square:
+
+4
+
+400
+
+Notice
+
+The large error becomes much larger.
+
+That's why MSE heavily punishes big mistakes.
+
+Advantages
+
+✅ Punishes large errors.
+
+✅ Used as the Cost Function in Linear Regression.
+
+Disadvantages
+
+❌ Output is in squared units.
+
+Example:
+
+Salary prediction
+
+₹²
+
+Not easy to understand.
+
+📌 RMSE (Root Mean Squared Error)
+What is RMSE?
+
+RMSE is simply the square root of MSE.
+
+Steps
+Predict
+
+↓
+
+Error
+
+↓
+
+Square
+
+↓
+
+Average
+
+↓
+
+MSE
+
+↓
+
+Square Root
+
+↓
+
+RMSE
+Example
+
+Suppose
+
+MSE = 49
+
+Then
+
+RMSE
+
+=
+
+√49
+
+=
+
+7
+Why Do We Need RMSE?
+
+Because MSE gives
+
+₹²
+
+RMSE converts it back into
+
+₹
+
+So it becomes much easier to understand.
+
+Advantages
+
+✅ Same unit as the target.
+
+✅ Still punishes large mistakes.
+
+Disadvantages
+
+❌ Still affected by outliers because it starts from squared errors.
+
+📌 R² Score
+What is R² Score?
+
+R² tells us
+
+How well the model explains the target values (compared to simply predicting the average target value).
+
+Unlike MAE, MSE, and RMSE,
+
+it does not tell us the average error.
+
+It tells us how good the model is overall.
+
+Range
+-∞ ------------------------ 1
+
+Maximum
+
+1
+
+Minimum
+
+No fixed limit
+Interpretation
+R² = 1
+Perfect Model
+
+Predictions exactly match actual values.
+
+R² = 0
+Model is no better than predicting the average target value.
+R² < 0
+Model is worse than predicting the average.
+
+Very poor model.
+
+Example
+R² = 0.92
+
+Means
+
+The model explains the target values very well (about 92% of their variation).
+
+📌 Difference Between MAE, MSE, RMSE and R²
+Metric	What does it tell?	Unit	Large Errors
+MAE	Average Error	Same	❌ No extra punishment
+MSE	Average Squared Error	Squared Unit	✅ Heavy punishment
+RMSE	Square Root of MSE	Same	✅ Heavy punishment
+R²	How good the model fits	No Unit	Not an error metric
+📌 When to Use Which?
+Use MAE
+
+When
+
+Every error is equally important.
+
+Examples:
+
+Delivery Time
+Temperature Prediction
+Use MSE
+
+When
+
+Large mistakes are very dangerous.
+
+Examples:
+
+Medical Cost
+Financial Forecasting
+Safety Systems
+
+Also used internally by Linear Regression during training.
+
+Use RMSE
+
+When
+
+You want to punish large mistakes
+
+AND
+
+Want the result in the original unit.
+
+Examples:
+
+House Price
+Salary
+Sales Prediction
+Use R²
+
+When
+
+You want to know
+
+How good the model is overall.
+📌 Why Do We Need Different Metrics?
+
+Imagine you have 1 million predictions.
+
+You cannot check every prediction manually.
+
+Evaluation metrics summarize everything into a few numbers.
+
+1,000,000 Errors
+
+↓
+
+MAE
+
+↓
+
+Average Error
+
+────────────────
+
+MSE
+
+↓
+
+Punishes Large Errors
+
+────────────────
+
+RMSE
+
+↓
+
+Punishes Large Errors
+
++
+
+Easy to Understand
+
+────────────────
+
+R²
+
+↓
+
+Overall Model Quality
+📌 Golden Rules
+MAE
+Average Error
+
+↓
+
+Easy to Understand
+
+↓
+
+Every Error is Equal
+MSE
+Square Error
+
+↓
+
+Punishes Big Mistakes
+
+↓
+
+Used During Training
+RMSE
+Square Root of MSE
+
+↓
+
+Same Unit as Target
+
+↓
+
+Easy to Explain
+R²
+Higher = Better
+
+1 = Perfect
+
+0 = Same as Predicting Average
+
+Negative = Worse than Predicting Average
+📌 Memory Trick
+Error
+
+↓
+
+One Prediction
+
+──────────────────
+
+MAE
+
+↓
+
+Average Absolute Error
+
+──────────────────
+
+MSE
+
+↓
+
+Average Squared Error
+
+──────────────────
+
+RMSE
+
+↓
+
+Square Root of MSE
+
+──────────────────
+
+R²
+
+↓
+
+How Good is the Model?
+🚀 2-Minute Revision
+Train Model
+
+↓
+
+Predict Values
+
+↓
+
+Calculate Errors
+
+↓
+
+MAE
+↓
+
+Average Error
+
+────────────────────
+
+MSE
+↓
+
+Average Squared Error
+
+↓
+
+Punishes Large Mistakes
+
+────────────────────
+
+RMSE
+↓
+
+Square Root of MSE
+
+↓
+
+Same Unit as Target
+
+────────────────────
+
+R²
+↓
+
+Overall Goodness of Fit
+
+↓
+
+1 = Perfect
+
+0 = Predicting the Mean
+
+Negative = Worse Than Predicting the Mean
+⭐ Interview Cheat Sheet
+Metric	One-Line      Definition
+----------------------------------
+MAE	              Average absolute error between actual and predicted values.
+MSE	              Average squared error; heavily penalizes large mistakes.
+RMSE	              Square root of MSE; same unit as the target and still penalizes large errors.
+R² Score	       Measures how well the regression model explains the target values compared to predicting the average.
+
+📘 Multiple Linear Regression (MLR)
+What is Multiple Linear Regression?
+
+Multiple Linear Regression is used when there are multiple input features (X) to predict one output (y).
+
+Simple Linear Regression
+
+Uses one feature.
+
+Experience  --------> Salary
+
+Only one input.
+
+Multiple Linear Regression
+
+Uses multiple features.
+
+Experience
+      │
+Education
+      │
+Age
+      │
+Skills
+      │
+──────────────► Salary
+
+Many inputs → One output.
+
+Real-Life Example
+
+Suppose you want to predict house price.
+
+Features:
+
+House Size
+Number of Bedrooms
+Age of House
+Distance from City
+Parking Space
+
+Target:
+
+House Price
+
+Instead of depending on only one feature, the model learns from all features together.
+
+Mathematical Equation
+
+Simple Linear Regression:
+
+y = mx + c
+
+where
+
+x = one feature
+m = slope (coefficient)
+c = intercept
+
+Multiple Linear Regression:
+
+y = b0 + b1x1 + b2x2 + b3x3 + ... + bnxn
+
+where:
+
+y = Predicted value
+b0 = Intercept
+b1, b2, b3... = Coefficients (weights)
+x1, x2, x3... = Features
+Example
+
+Predict Salary
+
+Salary
+
+=
+
+10000
+
++
+
+2000 × Experience
+
++
+
+5000 × Education Level
+
++
+
+300 × Age
+
+Suppose
+
+Experience = 5 years
+
+Education Level = 3
+
+Age = 25
+
+Prediction:
+
+Salary
+
+=
+
+10000
+
++
+
+2000×5
+
++
+
+5000×3
+
++
+
+300×25
+
+The model combines the contribution of every feature.
+
+What does the model learn?
+
+The model learns:
+
+Coefficient of Experience
+
+Coefficient of Age
+
+Coefficient of Education
+
+Coefficient of Skills
+
+These coefficients tell us how much each feature influences the prediction.
+
+Training Process
+Dataset
+
+↓
+
+Find Best Coefficients
+
+↓
+
+Gradient Descent
+
+↓
+
+Cost Function (MSE)
+
+↓
+
+Best Line (Actually a Hyperplane)
+
+↓
+
+Model Ready
+
+Note: In Simple Linear Regression, the model fits a line.
+In Multiple Linear Regression, with many features, it fits a hyperplane (a higher-dimensional version of a line).
+
+Assumptions of Multiple Linear Regression
+
+For beginner interviews, remember these:
+
+✅ Linear relationship between features and target.
+
+✅ Features should not be highly correlated with each other (multicollinearity should be low).
+
+✅ Errors should be random.
+
+Advantages
+
+✅ Uses multiple features.
+
+✅ Usually gives better predictions than using only one feature.
+
+✅ Easy to understand and interpret.
+
+Disadvantages
+
+❌ Doesn't work well if the relationship is highly non-linear.
+
+❌ Sensitive to outliers.
+
+❌ Highly correlated features can make coefficients unreliable.
+
+Scikit-learn Code
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+X = df[["Experience", "Age", "Education"]]
+y = df["Salary"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+model = LinearRegression()
+
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+Getting the Coefficients
+print(model.coef_)
+print(model.intercept_)
+
+Example Output
+
+Coefficients:
+
+Experience : 2000
+
+Age : 300
+
+Education : 5000
+
+Intercept : 10000
+
+Meaning:
+
+Every extra year of experience increases the predicted salary by about ₹2,000, assuming the other features stay the same.
+
+Evaluation
+
+After prediction, evaluate the model using:
+
+from sklearn.metrics import (
+    mean_absolute_error,
+    mean_squared_error,
+    root_mean_squared_error,
+    r2_score
+)
+
+print(mean_absolute_error(y_test, y_pred))
+print(mean_squared_error(y_test, y_pred))
+print(root_mean_squared_error(y_test, y_pred))
+print(r2_score(y_test, y_pred))
+
+Difference Between Simple and Multiple Linear Regression
+
+Simple Linear Regression	       Multiple Linear Regression
+---------------------------------------------------
+One input feature	              Multiple input features
+One coefficient	              One coefficient for each feature
+Equation: y = mx + c	              Equation: y = b₀ + b₁x₁ + b₂x₂ + ...
+Fits a line	                     Fits a hyperplane
+
+Polynomial Regression
+What is Polynomial Regression?
+
+Polynomial Regression is used when the relationship between the input (X) and output (y) is curved, not a straight line.
+
+It is NOT a new algorithm.
+
+It is simply:
+
+Polynomial Features
+        +
+Linear Regression
+Why Do We Need It?
+Linear Regression
+
+Can only fit a straight line.
+
+Salary
+ ^
+ |
+ |         ●
+ |      ●
+ |   ●
+ |●
+ +------------------>
+
+If the actual data is curved, the straight line won't fit well.
+
+Polynomial Regression
+
+Can fit a curve.
+
+Salary
+ ^
+ |          ●
+ |       ●
+ |    ●
+ | ●
+ +------------------>
+What are Polynomial Features?
+
+Suppose we have one feature:
+
+Experience
+1
+2
+3
+Degree = 1
+
+Only original feature.
+
+x
+1
+2
+3
+Degree = 2
+
+Creates one extra column.
+
+x	x²
+1	1
+2	4
+3	9
+Degree = 3
+
+Creates another column.
+
+x	x²	x³
+1	1	1
+2	4	8
+3	9	27
+Important
+
+PolynomialFeatures does NOT remove x.
+
+It keeps x and adds:
+
+x²
+
+x³
+
+x⁴
+
+...
+
+These are called Polynomial Features.
+
+Why Do We Create x², x³?
+
+Suppose
+
+Experience = 5
+
+Without Polynomial Features
+
+Model sees
+
+5
+
+With Degree = 2
+
+Model sees
+
+5
+
+25
+
+With Degree = 3
+
+Model sees
+
+5
+
+25
+
+125
+
+The model now has more information to learn curved relationships.
+
+Degree
+
+Degree tells us
+
+How many powers of x should be created.
+
+Degree 1
+
+x
+
+Degree 2
+
+x
+
+x²
+
+Degree 3
+
+x
+
+x²
+
+x³
+
+Degree 4
+
+x
+
+x²
+
+x³
+
+x⁴
+How Do We Choose the Degree?
+
+We don't guess.
+
+We try different degrees and compare their performance on validation/test data.
+
+Example
+
+Degree	RMSE
+1	15
+2	8
+3	7 ✅
+4	9
+5	14
+
+Choose the degree with the best test performance.
+
+Usually:
+
+Degree = 2
+
+or
+
+Degree = 3
+
+works well.
+
+Scikit-learn Code
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+
+poly = PolynomialFeatures(degree=2)
+
+X_train_poly = poly.fit_transform(X_train)
+X_test_poly = poly.transform(X_test)
+
+model = LinearRegression()
+
+model.fit(X_train_poly, y_train)
+
+y_pred = model.predict(X_test_poly)
+Difference
+Linear Regression	Polynomial Regression
+Straight line	Curved relationship
+Uses x	Uses x, x², x³...
+Simple	More flexible
+Less overfitting	Can overfit if degree is high
+📌 Underfitting
+What is Underfitting?
+
+The model is too simple.
+
+It cannot learn the important patterns from the training data.
+
+Example
+
+Trying to fit a straight line to curved data.
+
+Actual Pattern
+
+●
+  ●
+    ●
+       ●
+
+Model
+
+------------
+Symptoms
+
+✅ High Training Error
+
+✅ High Testing Error
+
+Causes
+Model too simple
+Important features missing
+Polynomial degree too low
+Solutions
+Use a better model
+Add useful features
+Increase polynomial degree (carefully)
+📌 Good Fit
+What is Good Fit?
+
+The model learns the actual pattern.
+
+It performs well on both training and testing data.
+
+Symptoms
+
+✅ Low Training Error
+
+✅ Low Testing Error
+
+Example
+Actual
+
+●
+  ●
+    ●
+       ●
+
+Model
+
+Smooth Curve
+📌 Overfitting
+What is Overfitting?
+
+The model becomes too complex.
+
+Instead of learning the pattern,
+
+it memorizes the training data.
+
+Example
+Actual
+
+●
+  ●
+    ●
+       ●
+
+Model
+
+/\__/\/\___
+
+Too many unnecessary curves.
+
+Symptoms
+
+✅ Very Low Training Error
+
+❌ High Testing Error
+
+Causes
+Model too complex
+Polynomial degree too high
+Too many unnecessary features
+Small training dataset
+Solutions
+Reduce model complexity
+Reduce polynomial degree
+Collect more data
+Use Regularization (Ridge/Lasso)
+Use Cross Validation
+Training vs Testing Error
+Model	Training Error	Testing Error
+Underfitting	High	High
+Good Fit	Low	Low
+Overfitting	Very Low	High
+Real-Life Example
+
+Imagine preparing for an exam.
+
+Underfitting
+Studied only one chapter.
+
+↓
+
+Fails Practice Test
+
+↓
+
+Fails Final Exam
+Good Fit
+Understood all concepts.
+
+↓
+
+Scores well in Practice Test
+
+↓
+
+Scores well in Final Exam
+Overfitting
+Memorized Practice Questions.
+
+↓
+
+Perfect in Practice Test
+
+↓
+
+Fails New Questions in Final Exam
+Relationship with Polynomial Degree
+Degree Too Low
+
+↓
+
+Underfitting
+
+-----------------------
+
+Degree Just Right
+
+↓
+
+Good Fit
+
+-----------------------
+
+Degree Too High
+
+↓
+
+Overfitting
