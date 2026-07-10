@@ -3936,3 +3936,216 @@ Degree Too High
 ↓
 
 Overfitting
+
+What is Logistic Regression?
+
+Logistic Regression is a Classification Algorithm.
+
+It is used when the output has categories, such as:
+
+Spam / Not Spam
+Pass / Fail
+Cancer / No Cancer
+Yes / No
+Regression vs Classification
+Linear Regression	Logistic Regression
+Predicts numbers	Predicts classes
+Example: House Price = ₹25 Lakhs	Example: Spam or Not Spam
+Output can be any number	Output is Class 0 or Class 1
+Why Can't We Use Linear Regression?
+
+Suppose we want to predict:
+
+Pass = 1
+Fail = 0
+
+Linear Regression may predict:
+
+2.4
+
+-1.5
+
+8.2
+
+But the answer should only be:
+
+0
+
+or
+
+1
+
+So we need another method.
+
+Solution
+
+Logistic Regression works in 3 steps.
+
+Features
+
+↓
+
+Linear Equation
+
+↓
+
+Sigmoid Function
+
+↓
+
+Probability (0 to 1)
+
+↓
+
+Decision Boundary
+
+↓
+
+Class (0 or 1)
+📌 Step 1: Linear Equation
+
+Just like Linear Regression,
+
+Logistic Regression first calculates
+
+z = b₀ + b₁x₁ + b₂x₂ + ...
+
+Example
+
+Suppose
+
+Study Hours = 5
+
+Attendance = 80%
+
+The model calculates
+
+z = 2.3
+
+This is NOT the final answer.
+
+It is only an intermediate value.
+
+📌 Step 2: Sigmoid Function
+What is Sigmoid Function?
+
+The sigmoid function converts any number into a value between 0 and 1.
+
+Any Number
+
+↓
+
+Sigmoid
+
+↓
+
+0 to 1
+Examples
+Input (z)	Sigmoid Output
+-100	≈0
+-5	0.01
+0	0.50
+3	0.95
+100	≈1
+
+Notice:
+
+No matter what the input is,
+
+the output is always between
+
+0 and 1
+Why Do We Need Sigmoid?
+
+Because the output can now be treated as a probability.
+
+Example
+
+0.92
+
+means
+
+There is a 92% chance that the sample belongs to Class 1.
+
+Another example
+
+0.15
+
+means
+
+There is a 15% chance that it belongs to Class 1.
+
+📌 Step 3: Decision Boundary
+
+The sigmoid gives a probability, not a class.
+
+We still need to decide:
+
+Should it be Class 0 or Class 1?
+
+This is done using the Decision Boundary (Threshold).
+
+Default Decision Boundary
+
+Usually
+
+0.5
+
+Rule
+
+Probability ≥ 0.5
+
+↓
+
+Class = 1
+
+-------------------
+
+Probability < 0.5
+
+↓
+
+Class = 0
+Example
+Probability	Prediction
+0.95	Class 1
+0.82	Class 1
+0.65	Class 1
+0.50	Class 1
+0.49	Class 0
+0.20	Class 0
+
+Complete Flow
+Input Features
+
+↓
+
+Linear Equation
+
+z = b₀ + b₁x₁ + ...
+
+↓
+
+Sigmoid Function
+
+↓
+
+Probability
+
+↓
+
+Decision Boundary
+
+↓
+
+Final Class
+
+Difference Between Linear Regression and Logistic Regression
+
+Linear Regression	            Logistic Regression
+--------------------------------------------------------
+Regression Algorithm	         Classification Algorithm
+Predicts numbers	            Predicts classes
+Output can be any value	      Output is probability (0–1)
+No sigmoid	                  Uses sigmoid
+No decision boundary	         Uses decision boundary
