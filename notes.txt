@@ -4149,3 +4149,1682 @@ Predicts numbers	            Predicts classes
 Output can be any value	      Output is probability (0–1)
 No sigmoid	                  Uses sigmoid
 No decision boundary	         Uses decision boundary
+
+# 📘 K-Nearest Neighbors (KNN) - Simple Notes
+
+## What is KNN?
+
+KNN (K-Nearest Neighbors) is a **Supervised Machine Learning Algorithm** used for:
+
+* Classification (Predicting Categories)
+* Regression (Predicting Numbers)
+
+It predicts the output by looking at the **K nearest data points**.
+
+---
+
+# How KNN Works
+
+### Step 1
+
+Choose the value of **K**.
+
+Example:
+
+```text
+K = 3
+```
+
+---
+
+### Step 2
+
+Calculate the distance between the new data point and **all training data**.
+
+Usually, Euclidean Distance is used.
+
+---
+
+### Step 3
+
+Sort the distances from **smallest to largest**.
+
+---
+
+### Step 4
+
+Select the **K nearest neighbors**.
+
+---
+
+### Step 5
+
+Take a majority vote.
+
+Example:
+
+```text
+K = 5
+
+Cancer = 4
+
+Healthy = 1
+```
+
+Prediction:
+
+```text
+Cancer
+```
+
+---
+
+# Important
+
+KNN **does not** choose neighbors from the left or right.
+
+It simply chooses the **closest K data points** based on distance.
+
+---
+
+# Choosing K
+
+The value of K is chosen by us.
+
+Example:
+
+```python
+KNeighborsClassifier(n_neighbors=5)
+```
+
+Common values:
+
+```text
+K = 3
+K = 5
+K = 7
+K = 9
+```
+
+Usually, we try different values and choose the one with the best validation performance.
+
+---
+
+# Why Do We Scale the Data?
+
+KNN uses **distance**.
+
+If one feature has much larger values than another, it will dominate the distance calculation.
+
+Example:
+
+| Age | Salary |
+| --- | ------ |
+| 25  | 500000 |
+
+Salary is much larger than Age.
+
+So we use:
+
+* StandardScaler
+* MinMaxScaler
+
+before applying KNN.
+
+---
+
+# Advantages
+
+* Easy to understand
+* Easy to implement
+* No training phase (stores the training data)
+* Works for both Classification and Regression
+* Works well for small datasets
+
+---
+
+# Disadvantages
+
+* Slow for large datasets
+* Needs feature scaling
+* Sensitive to outliers
+* Choosing the right K is important
+* Performance decreases with too many features (Curse of Dimensionality)
+
+---
+
+# When to Use KNN?
+
+Use KNN when:
+
+* Dataset is small or medium-sized
+* Similar data points have similar outputs
+* Relationship between features and target is non-linear
+
+Examples:
+
+* Disease Prediction
+* Movie Recommendation
+* Handwritten Digit Recognition
+* Customer Classification
+
+---
+
+# When Not to Use KNN?
+
+Avoid KNN when:
+
+* Dataset is very large
+* There are too many features
+* Data is not scaled
+
+---
+
+# KNN Workflow
+
+```text
+Training Data
+      ↓
+Choose K
+      ↓
+Calculate Distance
+      ↓
+Sort Distances
+      ↓
+Pick K Nearest Neighbors
+      ↓
+Majority Voting (Classification)
+or
+Average (Regression)
+      ↓
+Prediction
+```
+
+---
+
+# KNN vs Logistic Regression
+
+| KNN                            | Logistic Regression                                          |
+| ------------------------------ | ------------------------------------------------------------ |
+| Stores training data           | Learns an equation                                           |
+| Uses nearest neighbors         | Uses a mathematical model                                    |
+| Works well for non-linear data | Works best when classes are approximately linearly separable |
+| Prediction is slower           | Prediction is faster                                         |
+
+---
+
+# 🎯 Golden Rules
+
+```text
+KNN = Find the K Nearest Neighbors
+
+↓
+
+Calculate Distance
+
+↓
+
+Choose the K Closest Points
+
+↓
+
+Majority Vote (Classification)
+
+or
+
+Average (Regression)
+
+↓
+
+Prediction
+```
+
+### 1-Minute Revision
+
+```text
+✔ Supervised Learning
+
+✔ Used for Classification & Regression
+
+✔ Uses Distance
+
+✔ Choose K
+
+✔ Find K Nearest Neighbors
+
+✔ Majority Vote (Classification)
+
+✔ Average (Regression)
+
+✔ Needs Feature Scaling
+
+✔ Good for Small Datasets
+
+✔ Slow for Large Datasets
+```
+# 🌳 Decision Tree - Complete Beginner Notes
+
+---
+
+# What is a Decision Tree?
+
+A **Decision Tree** is a **Supervised Machine Learning Algorithm** used for:
+
+* ✅ Classification (Predict Categories)
+* ✅ Regression (Predict Numbers)
+
+It makes predictions by asking a series of **Yes/No questions**.
+
+Think of it like a flowchart.
+
+Example:
+
+```text
+           Is it raining?
+              /      \
+           Yes        No
+          /             \
+   Stay Home        Go Outside
+```
+
+A Decision Tree works exactly like this.
+
+---
+
+# Real-Life Example
+
+Suppose you want to predict whether someone will buy a laptop.
+
+Dataset
+
+| Age | Income | Buy Laptop |
+| --- | ------ | ---------- |
+| 20  | 20k    | No         |
+| 25  | 30k    | No         |
+| 35  | 60k    | Yes        |
+| 40  | 70k    | Yes        |
+
+The tree may learn:
+
+```text
+          Income > 50k?
+             /      \
+           No        Yes
+          /           \
+      Don't Buy      Buy
+```
+
+Prediction becomes very easy.
+
+---
+
+# How Does a Decision Tree Work?
+
+## Step 1 : Start with all the data
+
+Initially, all the data is together.
+
+```text
+All Training Data
+```
+
+The tree knows nothing.
+
+It now asks:
+
+> **"Which question should I ask first?"**
+
+---
+
+## Step 2 : Try Every Feature
+
+Suppose there are two features:
+
+* Age
+* Income
+
+The tree tries both.
+
+Example:
+
+```text
+Age > 20?
+
+Age > 25?
+
+Age > 30?
+```
+
+and
+
+```text
+Income > 20k?
+
+Income > 30k?
+
+Income > 40k?
+
+Income > 50k?
+```
+
+The algorithm checks many possible questions.
+
+---
+
+## Step 3 : Try Many Split Points
+
+For every feature, the tree tries different split values.
+
+Example:
+
+Income values
+
+```text
+20k
+
+30k
+
+40k
+
+60k
+
+70k
+
+80k
+```
+
+Possible split points are:
+
+```text
+25k
+
+35k
+
+50k
+
+65k
+
+75k
+```
+
+The algorithm checks every split.
+
+---
+
+## Step 4 : Calculate Purity
+
+After every split, the tree checks:
+
+> **"Did this split separate the classes well?"**
+
+Example
+
+Split:
+
+```text
+Income > 50k?
+```
+
+Left Side
+
+```text
+No
+
+No
+
+No
+```
+
+Right Side
+
+```text
+Yes
+
+Yes
+
+Yes
+```
+
+Both groups contain only one class.
+
+This is called a **Pure Split**.
+
+---
+
+Another Split
+
+```text
+Income > 30k?
+```
+
+Left
+
+```text
+No
+
+No
+```
+
+Right
+
+```text
+No
+
+Yes
+
+Yes
+
+Yes
+```
+
+The right side is still mixed.
+
+Not a good split.
+
+---
+
+# What is Purity?
+
+Purity means:
+
+> **A group contains only one class.**
+
+Example
+
+Pure
+
+```text
+Yes
+
+Yes
+
+Yes
+```
+
+or
+
+```text
+No
+
+No
+
+No
+```
+
+Mixed
+
+```text
+Yes
+
+No
+
+Yes
+
+No
+```
+
+Decision Trees always try to create the purest groups.
+
+---
+
+# Gini Impurity and Entropy
+
+The computer cannot "see" purity like humans.
+
+So it uses mathematical measures.
+
+These are:
+
+* Gini Impurity (Default in Scikit-learn)
+* Entropy (Information Gain)
+
+Their job is simple:
+
+> Measure how mixed a group is.
+
+Lower impurity = Better split.
+
+The tree chooses the split with the **lowest impurity**.
+
+---
+
+# Step 5 : Choose the Best Split
+
+The algorithm compares every possible split.
+
+Example
+
+```text
+Income > 30k
+
+Impurity = High
+```
+
+```text
+Income > 50k
+
+Impurity = Low
+```
+
+The tree chooses:
+
+```text
+Income > 50k
+```
+
+because it creates purer groups.
+
+---
+
+# Step 6 : Split the Data
+
+The data is divided into two groups.
+
+```text
+             Income > 50k?
+              /        \
+            No         Yes
+```
+
+---
+
+# Step 7 : Repeat
+
+The algorithm now repeats the same process for each branch.
+
+It again:
+
+* Tries every feature
+* Tries many split points
+* Calculates impurity
+* Chooses the best split
+
+This continues until the tree is complete.
+
+---
+
+# When Does the Tree Stop?
+
+The tree stops when:
+
+### 1. All samples belong to one class.
+
+Example
+
+```text
+Yes
+
+Yes
+
+Yes
+```
+
+or
+
+```text
+No
+
+No
+
+No
+```
+
+---
+
+### 2. No features are left.
+
+---
+
+### 3. Maximum depth is reached.
+
+(if `max_depth` is used)
+
+---
+
+### 4. Minimum number of samples is reached.
+
+---
+
+# Prediction
+
+Suppose a new customer has
+
+```text
+Income = 70k
+```
+
+The tree asks
+
+```text
+Income > 50k?
+```
+
+Answer
+
+```text
+Yes
+```
+
+Prediction
+
+```text
+Buy Laptop
+```
+
+The prediction is simply made by following the questions from the root to a leaf.
+
+---
+
+# Decision Tree Terminology
+
+```text
+               Income > 50k?
+                /        \
+         Don't Buy      Buy
+```
+
+### Root Node
+
+The first question.
+
+Example
+
+```text
+Income > 50k?
+```
+
+---
+
+### Internal Node
+
+Questions in the middle of the tree.
+
+---
+
+### Leaf Node
+
+The final prediction.
+
+Example
+
+```text
+Buy
+
+Don't Buy
+```
+
+---
+
+# Does Decision Tree Need Feature Scaling?
+
+❌ No.
+
+Decision Trees compare values.
+
+Example
+
+```text
+Income > 50k?
+
+Age > 30?
+```
+
+They do not calculate distances.
+
+Therefore,
+
+* No StandardScaler
+* No MinMaxScaler
+
+are required.
+
+---
+
+# Advantages
+
+* Easy to understand
+* Easy to visualize
+* Works for Classification
+* Works for Regression
+* No Feature Scaling required
+* Can handle numerical and categorical data
+
+---
+
+# Disadvantages
+
+* Can overfit
+* Sensitive to small changes in data
+* Usually less accurate than Random Forest
+
+---
+
+# Real-Life Applications
+
+* Disease Prediction
+* Loan Approval
+* Fraud Detection
+* Customer Churn Prediction
+* Spam Detection
+* Credit Risk Analysis
+
+---
+
+# Workflow
+
+```text
+Training Data
+      ↓
+Try Every Feature
+      ↓
+Try Many Split Points
+      ↓
+Calculate Purity
+(Gini / Entropy)
+      ↓
+Choose Best Split
+      ↓
+Split the Data
+      ↓
+Repeat for Every Branch
+      ↓
+Stop When Groups Become Pure
+      ↓
+Decision Tree Ready
+      ↓
+Prediction
+```
+
+---
+
+# Decision Tree vs Logistic Regression vs KNN
+
+| Logistic Regression      | KNN                   | Decision Tree              |
+| ------------------------ | --------------------- | -------------------------- |
+| Learns an equation       | Stores training data  | Builds a tree of questions |
+| Needs Feature Scaling    | Needs Feature Scaling | No Feature Scaling         |
+| Linear decision boundary | Distance-based        | Question-based             |
+| Fast prediction          | Slow prediction       | Fast prediction            |
+
+---
+
+# 🎯 Easy Memory Trick
+
+Imagine you are sorting fruits.
+
+You ask:
+
+```text
+Is it Red?
+```
+
+If Yes
+
+```text
+Is it Small?
+```
+
+If Yes
+
+```text
+Cherry
+```
+
+If No
+
+```text
+Apple
+```
+
+Every question removes possibilities until only one answer remains.
+
+A Decision Tree works exactly the same way.
+
+---
+
+# ⭐ Golden Rules
+
+```text
+Decision Tree
+
+↓
+
+Asks Questions
+
+↓
+
+Tries Every Feature
+
+↓
+
+Tries Every Split Point
+
+↓
+
+Measures Purity
+(Gini / Entropy)
+
+↓
+
+Chooses the Best Split
+
+↓
+
+Creates New Branches
+
+↓
+
+Repeats the Process
+
+↓
+
+Stops When Groups Become Pure
+
+↓
+
+Makes Prediction
+```
+
+---
+
+# 🚀 1-Minute Revision
+
+```text
+✔ Supervised Learning
+
+✔ Used for Classification & Regression
+
+✔ Builds a Tree of Questions
+
+✔ Tries Every Feature
+
+✔ Tries Many Split Points
+
+✔ Calculates Purity
+
+✔ Uses Gini or Entropy
+
+✔ Chooses the Best Split
+
+✔ Repeats Until Data Becomes Pure
+
+✔ No Feature Scaling Needed
+
+✔ Can Overfit
+
+✔ Easy to Understand
+```
+
+# 📘 Support Vector Machine (SVM) – Beginner Friendly Notes
+
+---
+
+# What is SVM?
+
+**SVM (Support Vector Machine)** is a **Supervised Machine Learning Algorithm** used for:
+
+* ✅ Classification
+* ✅ Regression (less common)
+
+Its main goal is to **find the best boundary that separates different classes.**
+
+---
+
+# Main Idea
+
+Imagine we have two classes.
+
+```text
+🔵 🔵 🔵
+
+🔴 🔴 🔴
+```
+
+Many lines can separate them.
+
+Example:
+
+```text
+Line A
+
+🔵 🔵 🔵
+---------
+🔴 🔴 🔴
+```
+
+```text
+Line B
+
+🔵 🔵 🔵
+
+---------
+🔴 🔴 🔴
+```
+
+SVM asks:
+
+> **Which line is the best?**
+
+---
+
+# Decision Boundary
+
+The line (or plane) that separates two classes is called the **Decision Boundary**.
+
+Example:
+
+```text
+🔵 🔵 🔵
+===================
+🔴 🔴 🔴
+```
+
+Everything above belongs to one class.
+
+Everything below belongs to the other class.
+
+---
+
+# Margin
+
+Margin is the distance between:
+
+* Decision Boundary
+* Nearest Blue Point
+* Nearest Red Point
+
+Example
+
+```text
+🔵
+
+← Margin →
+
+================ Decision Boundary
+
+← Margin →
+
+🔴
+```
+
+---
+
+# Why Maximum Margin?
+
+SVM always chooses the boundary with the **largest margin**.
+
+Why?
+
+Because a larger margin usually means the model will make better predictions on new, unseen data.
+
+Large Margin = Better Generalization
+
+---
+
+# Support Vectors
+
+Support Vectors are the **nearest data points to the decision boundary.**
+
+Example
+
+```text
+🔵
+
+🔵 ← Support Vector
+
+===================
+
+🔴 ← Support Vector
+
+🔴
+```
+
+These points decide where the boundary should be.
+
+---
+
+# Why Are They Called Support Vectors?
+
+They "support" the boundary.
+
+If a support vector moves,
+
+the boundary moves.
+
+If a point far away moves,
+
+the boundary usually stays the same.
+
+---
+
+# How Does SVM Predict?
+
+### During Training
+
+SVM
+
+* Finds many possible boundaries.
+* Calculates the margin.
+* Chooses the boundary with the maximum margin.
+* Identifies the support vectors.
+
+Training is now complete.
+
+---
+
+### During Prediction
+
+When a new data point comes,
+
+SVM does **NOT** find the nearest neighbors like KNN.
+
+Instead,
+
+it simply checks:
+
+> **On which side of the learned boundary does the new point lie?**
+
+Example
+
+```text
+🔵 🔵
+
+⭐
+
+==================
+
+🔴 🔴
+```
+
+⭐ Above Boundary
+
+Prediction → Blue
+
+---
+
+Another Example
+
+```text
+🔵 🔵
+
+==================
+
+⭐
+
+🔴 🔴
+```
+
+⭐ Below Boundary
+
+Prediction → Red
+
+---
+
+# Important Difference
+
+Support Vectors help create the boundary.
+
+The **boundary** makes predictions.
+
+Support Vectors are **not searched again** for every new prediction.
+
+---
+
+# What If the Point Falls Exactly on the Boundary?
+
+This is a very rare case.
+
+Conceptually,
+
+the point is equally close to both classes.
+
+Machine learning libraries still return one class because a classifier must output a prediction.
+
+---
+
+# Linear SVM
+
+Linear SVM is used when a straight line can separate the data.
+
+Example
+
+```text
+🔵 🔵 🔵
+
+================
+
+🔴 🔴 🔴
+```
+
+Works perfectly.
+
+---
+
+# What If the Data Is Mixed?
+
+Example
+
+```text
+🔵 🔴 🔵
+
+🔴 🔵 🔴
+
+🔵 🔴 🔵
+```
+
+A straight line cannot separate them.
+
+Linear SVM struggles here.
+
+---
+
+# Kernel
+
+A **Kernel** helps SVM handle data that cannot be separated by a straight line.
+
+Think of it as changing the problem into a higher-dimensional space where a straight separator becomes possible.
+
+Important:
+
+The data is **not physically moved**.
+
+The kernel uses mathematics to make SVM behave **as if** the data were transformed.
+
+---
+
+# Kernel Trick
+
+```text
+Original Data
+      ↓
+Kernel Transformation
+      ↓
+Higher-Dimensional Space
+      ↓
+Linear Separation Possible
+      ↓
+Prediction
+```
+
+This shortcut is called the **Kernel Trick**.
+
+---
+
+# Types of Kernels
+
+## 1. Linear Kernel
+
+Used when data is already linearly separable.
+
+```python
+SVC(kernel="linear")
+```
+
+---
+
+## 2. RBF Kernel (Most Common)
+
+Used when the data is not linearly separable.
+
+Creates flexible, curved decision boundaries.
+
+```python
+SVC(kernel="rbf")
+```
+
+Default kernel in Scikit-learn.
+
+---
+
+## 3. Polynomial Kernel
+
+Used when the relationship follows a polynomial pattern.
+
+```python
+SVC(kernel="poly", degree=3)
+```
+
+---
+
+## 4. Sigmoid Kernel
+
+Less commonly used.
+
+```python
+SVC(kernel="sigmoid")
+```
+
+---
+
+# How Do We Choose a Kernel?
+
+Usually,
+
+we **do not know** the best kernel beforehand.
+
+Common approaches:
+
+### 1. Visualize the data (only for very few features)
+
+### 2. Train different kernels
+
+* Linear
+* Polynomial
+* RBF
+
+Compare their performance.
+
+### 3. Use Cross Validation (Professional Method)
+
+Choose the kernel with the best average performance.
+
+---
+
+# Does SVM Need Feature Scaling?
+
+✅ Yes.
+
+SVM uses distances and feature values to determine the decision boundary.
+
+Therefore, features should usually be scaled using:
+
+* StandardScaler
+* MinMaxScaler
+
+---
+
+# Advantages
+
+* Works well on high-dimensional datasets.
+* Effective for small and medium-sized datasets.
+* Can model complex boundaries using kernels.
+* Good generalization because of the maximum margin.
+
+---
+
+# Disadvantages
+
+* Slower on very large datasets.
+* Needs feature scaling.
+* Choosing the best kernel and parameters requires experimentation.
+
+---
+
+# Real-Life Applications
+
+* Face Recognition
+* Image Classification
+* Spam Detection
+* Disease Prediction
+* Text Classification
+* Handwriting Recognition
+
+---
+
+# SVM Workflow
+
+```text
+Training Data
+      ↓
+Find Possible Boundaries
+      ↓
+Calculate Margin
+      ↓
+Choose Maximum Margin
+      ↓
+Identify Support Vectors
+      ↓
+Training Complete
+      ↓
+New Data
+      ↓
+Check Which Side of Boundary It Lies
+      ↓
+Prediction
+```
+
+---
+
+# SVM vs Other Algorithms
+
+| Algorithm           | Main Idea                                       |
+| ------------------- | ----------------------------------------------- |
+| Logistic Regression | Learns an equation                              |
+| KNN                 | Finds nearest neighbors                         |
+| Decision Tree       | Asks questions                                  |
+| Random Forest       | Many Decision Trees vote                        |
+| SVM                 | Finds the best boundary with the maximum margin |
+
+---
+
+# ⭐ Golden Rules
+
+```text
+SVM
+
+↓
+
+Supervised Learning
+
+↓
+
+Find Many Possible Boundaries
+
+↓
+
+Choose Maximum Margin
+
+↓
+
+Nearest Points = Support Vectors
+
+↓
+
+Support Vectors Decide Boundary
+
+↓
+
+Boundary Makes Prediction
+
+↓
+
+Linear Data → Linear Kernel
+
+Non-Linear Data → Kernel (Usually RBF)
+
+↓
+
+Feature Scaling Required
+```
+
+---
+
+# 🚀 1-Minute Revision
+
+```text
+✔ Supervised Learning
+
+✔ Used for Classification
+
+✔ Finds Best Decision Boundary
+
+✔ Chooses Maximum Margin
+
+✔ Nearest Points = Support Vectors
+
+✔ Support Vectors Decide Boundary
+
+✔ Boundary Makes Prediction
+
+✔ Linear Kernel → Straight Line
+
+✔ RBF Kernel → Curved Boundary
+
+✔ Polynomial Kernel → Polynomial Pattern
+
+✔ Kernel Trick → Behaves as if Data Is in Higher Dimensions
+
+✔ Needs Feature Scaling
+
+✔ Best Kernel Usually Chosen Using Cross Validation
+```
+
+📘 Naive Bayes Notes
+======================
+What is Naive Bayes?
+Naive Bayes is a Supervised Machine Learning Algorithm.
+It is used only for Classification.
+It predicts the class having the highest probability.
+It is based on Bayes' Theorem.
+
+Main Idea
+
+Unlike other algorithms:
+
+Decision Tree → Asks Questions
+KNN → Finds Nearest Neighbors
+SVM → Finds Best Boundary
+
+Naive Bayes → Calculates Probability
+
+It asks:
+
+"Which class is more probable?"
+
+The class with the highest probability becomes the prediction.
+
+How Does It Work?
+Step 1
+
+Train the model.
+
+Training Data
+      ↓
+Calculate Probabilities
+      ↓
+Store Them
+Step 2
+
+A new data point comes.
+
+Example
+
+Age = 45
+
+Salary = High
+
+Student = No
+
+Naive Bayes calculates
+
+Probability(Buy Laptop)
+
+Probability(Not Buy Laptop)
+
+Whichever probability is larger,
+
+↓
+
+Prediction.
+
+Why is it Called "Naive"?
+
+Naive Bayes assumes
+
+All features are independent of each other.
+
+Example
+
+Salary
+
+Job
+
+Age
+
+It assumes
+
+Salary does NOT affect Job
+
+Job does NOT affect Age
+
+In real life,
+
+this is usually not true.
+
+That's why it is called Naive.
+
+Types of Naive Bayes
+1. Gaussian Naive Bayes
+
+Used for continuous numerical data
+
+Examples
+
+Age
+Salary
+Height
+Weight
+
+Python
+
+from sklearn.naive_bayes import GaussianNB
+
+model = GaussianNB()
+2. Multinomial Naive Bayes
+
+Used for count/frequency data
+
+Example
+
+"Free"
+
+appears
+
+5 times
+
+Mostly used for
+
+Spam Detection
+News Classification
+NLP
+
+Python
+
+from sklearn.naive_bayes import MultinomialNB
+
+model = MultinomialNB()
+3. Bernoulli Naive Bayes
+
+Used for binary data
+
+Example
+
+Contains "Free"?
+
+Yes / No
+
+Python
+
+from sklearn.naive_bayes import BernoulliNB
+
+model = BernoulliNB()
+Difference Between the Types
+Type	Used For	Example
+GaussianNB	Continuous Numbers	Age, Salary, Height
+MultinomialNB	Counts/Frequency	Word appears 5 times
+BernoulliNB	Binary (0/1)	Word exists or not
+Advantages
+
+✅ Very Fast
+
+✅ Easy to Train
+
+✅ Works well on Small Datasets
+
+✅ Excellent for Text Classification
+
+✅ Low Memory Usage
+
+Disadvantages
+
+❌ Assumes Features are Independent
+
+❌ Doesn't learn complex relationships
+
+❌ Usually less accurate than Random Forest on structured/tabular data
+
+Real-Life Applications
+Spam Detection
+Email Classification
+News Classification
+Sentiment Analysis
+Language Detection
+Disease Prediction
+Decision Tree vs Naive Bayes
+Decision Tree	Naive Bayes
+Asks Questions	Calculates Probabilities
+Builds a Tree	Stores Probabilities
+Uses Gini/Entropy	Uses Bayes' Theorem
+Learns Feature Relationships	Assumes Features are Independent
+Easy to Visualize	Not Visual
+Better for Structured Data	Excellent for Text Data
+Workflow
+Training Data
+      ↓
+Calculate Probabilities
+      ↓
+Store Them
+      ↓
+New Data
+      ↓
+Calculate Probability of Every Class
+      ↓
+Choose Highest Probability
+      ↓
+Prediction
+Easy Analogy
+
+Imagine a doctor.
+
+A patient has
+
+Fever
+
+Cough
+
+Headache
+
+The doctor thinks
+
+Probability of Flu = 85%
+
+Probability of COVID = 10%
+
+Probability of Allergy = 5%
+
+Highest probability
+
+↓
+
+Flu
+
+This is exactly how Naive Bayes predicts.
+
+🎯 Golden Rules
+Naive Bayes
+
+↓
+
+Supervised Learning
+
+↓
+
+Classification Only
+
+↓
+
+Uses Bayes' Theorem
+
+↓
+
+Predicts Class with Highest Probability
+
+↓
+
+Assumes Features are Independent
+
+↓
+
+Very Fast
+
+↓
+
+Best for Text Classification
+
+↓
+
+Types
+
+• Gaussian → Continuous Numbers
+• Multinomial → Count Data
+• Bernoulli → Binary Data
